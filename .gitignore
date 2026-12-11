@@ -1,0 +1,15 @@
+# Dependencies & build
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+
+# Environment & OS
+.env*
+.DS_Store
+
+# Raw recordings & extracted reference frames
+*.mov
+reference_pages/
+_extracted_frames/
