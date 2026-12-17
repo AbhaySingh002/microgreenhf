@@ -13,3 +13,9 @@ dist/
 *.mov
 reference_pages/
 _extracted_frames/
+synoriq/
+RAHI/
+
+# Root markdown docs & notes
+/*.md
+MGHF Field App – Quick and Full Lead.html

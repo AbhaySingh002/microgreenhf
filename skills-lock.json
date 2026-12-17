@@ -55,6 +55,13 @@
       "skillPath": "skills/ponytail-review/SKILL.md",
       "source": "DietrichGebert/ponytail",
       "sourceType": "github"
+    },
+    "ux-microcopy": {
+      "commit": "5007cd0241ccaa51ae2e4681f9618912dc10e239",
+      "computedHash": "6c991202f92e1782709fb76ec05f14acd457e91cbc1387108f29ef7144c5a9b1",
+      "skillPath": "ux/foundations/microcopy/SKILL.md",
+      "source": "Uxcel-Lab/product-skills",
+      "sourceType": "github"
     }
   },
   "version": 2

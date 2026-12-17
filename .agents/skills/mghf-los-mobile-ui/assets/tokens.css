@@ -1,0 +1,99 @@
+/* MGHF LOS mobile UI: design tokens. Source of truth.
+   Never write a colour, radius, spacing or font-size value anywhere else. */
+
+:root {
+  /* Colour (light) */
+  --c-outside: #E4E9E5;       /* behind the phone column on desktop */
+  --c-bg: #F3F5F2;            /* page */
+  --c-surface: #FFFFFF;       /* cards, inputs */
+  --c-ink: #12201A;           /* primary text */
+  --c-muted: #66756C;         /* secondary text */
+  --c-line: #E1E7E2;          /* borders and dividers */
+  --c-disabled: #C9D3CD;
+  --c-knob: #FFFFFF;          /* switch knob */
+  --c-scrim: rgba(0, 0, 0, 0.4); /* behind bottom sheets */
+
+  --c-accent: #17A06B;        /* the only brand colour */
+  --c-on-accent: #FFFFFF;
+  --c-accent-soft: #E3F4EB;
+
+  --c-warn-bg: #FDF1DC;   --c-warn-fg: #9A5B00;
+  --c-danger-bg: #FCE8E6; --c-danger-fg: #C0392B;
+  --c-info-bg: #E6EEFD;   --c-info-fg: #2457C5;
+
+  --c-hot: #E5533D;           /* lead temperature dots only */
+  --c-warm: #E8A33D;
+  --c-cold: #5B8DEF;
+
+  /* Radius */
+  --r-sm: 12px;
+  --r-md: 16px;               /* inputs */
+  --r-lg: 24px;               /* cards */
+  --r-xl: 28px;               /* EMI card, bottom sheet */
+  --r-full: 999px;            /* buttons, chips, tags, icon buttons */
+
+  /* Spacing (4px base) */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
+  --s-5: 20px; --s-6: 24px; --s-8: 32px;
+
+  /* Type */
+  --font: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fs-micro: 11px;           /* hints inside small cards */
+  --fs-label: 13px;           /* labels, tags, errors, Next up */
+  --fs-body: 14px;            /* body, helper text, rows */
+  --fs-base: 16px;            /* inputs, buttons */
+  --fs-title-s: 18px;         /* card titles */
+  --fs-title: 26px;           /* page title */
+  --fs-display: 34px;         /* amounts */
+  --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600; --fw-bold: 700;
+
+  /* Sizes */
+  --h-btn: 54px;
+  --h-input: 52px;
+  --h-chip: 44px;
+  --h-icon-btn: 40px;
+  --h-appbar: 56px;
+  --h-tabbar: 64px;
+  --tap-min: 48px;
+  --w-app: 430px;
+
+  /* Motion */
+  --t-fast: 150ms;
+  --t-base: 200ms;
+
+  /* Layers */
+  --z-sheet: 30;
+  --z-toast: 40;
+
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+
+/* Dark: follows the device unless the app forces light */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --c-outside: #070B09;  --c-bg: #0D1411;  --c-surface: #16201B;
+    --c-ink: #E8F1EC;      --c-muted: #8DA096; --c-line: #243029; --c-disabled: #2B3831;
+    --c-accent: #2FC98A;   --c-on-accent: #05231A; --c-accent-soft: #123327;
+    --c-warn-bg: #3A2B0E;  --c-warn-fg: #F2C46B;
+    --c-danger-bg: #3B1A17; --c-danger-fg: #FF8A7A;
+    --c-info-bg: #14264D;  --c-info-fg: #8FB4FF;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --c-outside: #070B09;  --c-bg: #0D1411;  --c-surface: #16201B;
+  --c-ink: #E8F1EC;      --c-muted: #8DA096; --c-line: #243029; --c-disabled: #2B3831;
+  --c-accent: #2FC98A;   --c-on-accent: #05231A; --c-accent-soft: #123327;
+  --c-warn-bg: #3A2B0E;  --c-warn-fg: #F2C46B;
+  --c-danger-bg: #3B1A17; --c-danger-fg: #FF8A7A;
+  --c-info-bg: #14264D;  --c-info-fg: #8FB4FF;
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

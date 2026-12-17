@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MGHF Field App – Quick and Full Lead</title>
+<meta name="claude:search" content="Clickable mobile prototype of a field-staff loan app for a housing finance company. Staff create a Quick Lead in three steps or a Full Lead in six steps with DigiLocker KYC and a live photo. Rounded, minimal green design with a live EMI calculator.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--out:#E4E9E5;--bg:#F3F5F2;--card:#fff;--ink:#12201A;--mut:#66756C;--line:#E1E7E2;--acc:#17A06B;--on:#fff;--soft:#E3F4EB;--dis:#C9D3CD;--wb:#FDF1DC;--wt:#9A5B00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--out:#070B09;--bg:#0D1411;--card:#16201B;--ink:#E8F1EC;--mut:#8DA096;--line:#243029;--acc:#2FC98A;--on:#05231A;--soft:#123327;--dis:#2B3831;--wb:#3A2B0E;--wt:#F2C46B;color-scheme:dark}}
+:root[data-theme="dark"]{--out:#070B09;--bg:#0D1411;--card:#16201B;--ink:#E8F1EC;--mut:#8DA096;--line:#243029;--acc:#2FC98A;--on:#05231A;--soft:#123327;--dis:#2B3831;--wb:#3A2B0E;--wt:#F2C46B;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--out);color:var(--ink);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;justify-content:center}
+button,input,textarea,select{font-family:inherit}
+.phone{width:100%;max-width:390px;height:min(820px,100%);background:var(--bg);border-radius:36px;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:12px;padding:16px 20px 8px}
+.ic{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
+.bar{flex:1;display:flex;gap:6px}.bar i{flex:1;height:5px;border-radius:5px;background:var(--line)}.bar i.on{background:var(--acc)}
+.body{flex:1;overflow:auto;padding:8px 20px 20px}
+.nx{margin:12px 0 2px;font-size:13px;color:var(--acc);font-weight:600}
+h1{margin:0 0 4px;font-size:26px;line-height:1.15;letter-spacing:-.02em}
+.mut{color:var(--mut);font-size:14px;margin:0}
+.foot{padding:12px 20px 20px}
+.btn{width:100%;height:54px;border-radius:999px;border:0;background:var(--acc);color:var(--on);font-weight:600;font-size:16px;cursor:pointer;margin-top:8px}
+.btn:disabled{background:var(--dis);color:var(--mut);cursor:not-allowed}
+.btn.s{background:var(--soft);color:var(--acc)}.btn.g{background:transparent;color:var(--mut);height:44px;font-weight:500;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.chip{padding:11px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:500;font-size:14px;cursor:pointer}
+.chip.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.card{background:var(--card);border-radius:24px;padding:18px;margin:14px 0;border:1px solid var(--line)}
+label{display:block;font-size:13px;color:var(--mut);margin:14px 0 6px}
+.in{width:100%;height:52px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px;font-weight:500;font-size:16px}
+textarea.in{height:84px;padding:12px 16px;resize:none}
+.in:disabled{background:var(--bg);color:var(--mut)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;font-size:14px;border-bottom:1px solid var(--line)}.row:last-child{border:0}.row b{font-weight:600;text-align:right}.row span{color:var(--mut)}
+.seg{display:flex;background:var(--bg);border-radius:999px;padding:4px;border:1px solid var(--line)}.seg button{flex:1;height:38px;border-radius:999px;border:0;background:transparent;color:var(--mut);font-weight:600;font-size:14px;cursor:pointer}.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.tag{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600;background:var(--soft);color:var(--acc)}.tag.w{background:var(--wb);color:var(--wt)}
+.lt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.lt button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:12px 8px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}.lt button.on{border-color:var(--acc);background:var(--soft)}.lt i{width:12px;height:12px;border-radius:50%}.lt b{font-size:15px}.lt span{font-size:11px;color:var(--mut);line-height:1.25}
+.big{font-size:34px;font-weight:700;letter-spacing:-.02em;margin:4px 0}
+.emi{background:var(--acc);color:var(--on);border-radius:28px;padding:20px;margin:14px 0}.emi small{opacity:.85;font-size:13px}.emi .big{margin:2px 0}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.sw{width:50px;height:30px;border-radius:999px;border:0;background:var(--dis);position:relative;cursor:pointer;flex:none}.sw:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}.sw.on{background:var(--acc)}.sw.on:after{left:23px}
+.cam{width:210px;height:210px;border-radius:50%;margin:24px auto 12px;border:3px dashed var(--acc);display:grid;place-items:center;color:var(--acc);font-size:56px;font-weight:700;background:var(--soft)}.cam.got{border-style:solid}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:20px;margin:12px 0;cursor:pointer;color:var(--ink)}.opt b{font-size:18px;display:block;margin-bottom:4px}.opt span{font-size:14px;color:var(--mut)}
+.ok{width:84px;height:84px;border-radius:50%;background:var(--acc);color:var(--on);display:grid;place-items:center;margin:40px auto 16px}
+.c{text-align:center}.hd{display:flex;justify-content:space-between;align-items:center}.ed{border:0;background:var(--soft);color:var(--acc);font-weight:600;font-size:13px;border-radius:999px;padding:6px 12px;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:430px){.phone{height:100%;max-width:none;border-radius:0;border:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app" class="phone"></div>
+<script>
+const $=s=>document.querySelector(s);
+const svg=(p,z=20)=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const AR=svg('<path d="M15 18l-6-6 6-6"/>'),CK=svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>',16),CKB=svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>',40),CAM=svg('<path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/>',44),SH=svg('<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2.2 2.2L15 10"/>',30);
+const CH=['DST','DSA','Connector','Branch Walk-in','Website / Digital','Builder Tie-up','Customer Referral','Self'];
+const PT=['Rakesh Kumar (DSA-0142)','Anita Rao (DSA-0217)','Sunil Patil (Connector-0088)'];
+const PR=[['Home Loan – Purchase',['Ready house / flat','Under-construction (builder)','Resale']],['Home Construction',['Own plot construction','Plot + construction']],['Extension / Improvement',['Extension','Repair / renovation']],['Loan Against Property',['Residential property','Commercial property']]];
+const FL={quick:['src','cust','loan'],full:['src','cust','loan','kyc','photo','sum']};
+const T={src:['Where did this lead come from?','Pick the sourcing channel and how warm the lead is.'],cust:['Who is the customer?','Add the name and verify the phone number.'],loan:['What loan do they need?','Choose the product and amount.'],kyc:['Fetch KYC from DigiLocker','Aadhaar details and address in one tap.'],photo:['Take a live photo','Capture the customer in the frame.'],sum:['Check and create','Review everything once.']};
+const RATE=12.5;
+let S;
+function init(){S={flow:null,i:0,done:0,ch:'',lt:'',pt:'',br:'Hadapsar, Pune',name:'',ph:'',mode:'link',sent:0,ver:0,p:-1,sb:-1,amt:2500000,ten:20,kyc:0,man:0,same:1,addr:'',photo:0,id:''}}
+init();
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const emi=()=>{const r=RATE/1200,n=S.ten*12;return S.amt*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1)};
+const prod=()=>S.p<0?'—':PR[S.p][0]+(S.sb>=0?' ('+PR[S.p][1][S.sb]+')':'');
+const rows=a=>a.map(r=>`<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
+function ok(){const k=FL[S.flow][S.i];
+ if(k=='src')return !!S.ch&&!!S.lt&&(!['DSA','Connector'].includes(S.ch)||!!S.pt);
+ if(k=='cust')return S.name.trim().length>2&&/^\d{10}$/.test(S.ph)&&!!S.ver;
+ if(k=='loan')return S.p>=0&&S.sb>=0;
+ if(k=='kyc')return !!(S.kyc||S.man);
+ if(k=='photo')return !!S.photo;return true}
+const sumHtml=()=>rows([['Source',S.ch+(S.pt?' – '+S.pt:'')],['Lead type',S.lt],['Branch',S.br],['Customer',S.name+' (+91 '+S.ph+')'],['Product',prod()],['Loan amount',inr(S.amt)],['Monthly EMI',inr(emi())]]);
+const V={
+src:()=>`<div class="chips">${CH.map(c=>`<button class="chip ${S.ch==c?'on':''}" onclick="S.ch='${c}';S.pt='';R()">${c}</button>`).join('')}</div>
+ ${['DSA','Connector'].includes(S.ch)?`<label>Select the ${S.ch}</label><select class="in" onchange="S.pt=this.value;U()"><option value="">Choose…</option>${PT.map(p=>`<option ${S.pt==p?'selected':''}>${p}</option>`).join('')}</select>`:''}
+ <label>Lead type</label><div class="lt">${[['Hot','Ready to apply this week','#E5533D'],['Warm','Interested, within 1–3 months','#E8A33D'],['Cold','Just exploring','#5B8DEF']].map(t=>`<button class="${S.lt==t[0]?'on':''}" onclick="S.lt='${t[0]}';R()"><i style="background:${t[2]}"></i><b>${t[0]}</b><span>${t[1]}</span></button>`).join('')}</div>
+ <label>Branch</label><input class="in" list="br" value="${S.br}" oninput="S.br=this.value"><datalist id="br"><option>Hadapsar, Pune</option><option>Kothrud, Pune</option><option>Thane West</option></datalist>`,
+cust:()=>`<label>Customer name</label><input class="in" placeholder="As on Aadhaar" value="${S.name}" oninput="S.name=this.value;U()">
+ <label>Mobile number (+91)</label><input class="in" inputmode="numeric" maxlength="10" placeholder="10-digit number" value="${S.ph}" oninput="S.ph=this.value.replace(/\\D/g,'');this.value=S.ph;U()">
+ <div class="card"><div class="hd"><b>Verify the phone</b>${S.ver?`<span class="tag">${CK} Verified</span>`:`<span class="tag w">Not verified</span>`}</div>
+ <div class="seg" style="margin:14px 0"><button class="${S.mode=='link'?'on':''}" onclick="S.mode='link';S.sent=0;S.ver=0;R()">Consent link</button><button class="${S.mode=='otp'?'on':''}" onclick="S.mode='otp';S.sent=0;S.ver=0;R()">OTP</button></div>
+ ${S.ver?`<p class="mut">The customer’s consent is saved with the time and device.</p>`:S.mode=='link'?(S.sent?`<p class="mut">Link sent. Waiting for the customer to open it and agree.</p><button class="btn s" onclick="S.ver=1;R()">Demo: customer agreed</button>`:`<p class="mut">We text the customer a link to read the terms and agree.</p><button id="snd" class="btn s" onclick="S.sent=1;R()">Send consent link</button>`):(S.sent?`<label>Enter the 6-digit OTP</label><input class="in" inputmode="numeric" maxlength="6" placeholder="••••••" style="letter-spacing:.4em;text-align:center" oninput="if(this.value.length==6){S.ver=1;R()}"><p class="mut" style="margin-top:8px">Demo: any 6 digits work.</p>`:`<p class="mut">The customer reads out the OTP we text them.</p><button id="snd" class="btn s" onclick="S.sent=1;R()">Send OTP</button>`)}</div>`,
+loan:()=>`<label>Product</label><div class="chips" style="margin-top:0">${PR.map((p,i)=>`<button class="chip ${S.p==i?'on':''}" onclick="S.p=${i};S.sb=-1;R()">${p[0]}</button>`).join('')}</div>
+ ${S.p>=0?`<label>Sub-category</label><div class="chips" style="margin-top:0">${PR[S.p][1].map((s,i)=>`<button class="chip ${S.sb==i?'on':''}" onclick="S.sb=${i};R()">${s}</button>`).join('')}</div>`:''}
+ <label>Loan amount</label><div class="big" id="amt">${inr(S.amt)}</div><input type="range" min="100000" max="10000000" step="50000" value="${S.amt}" oninput="S.amt=+this.value;U()">
+ <label>Tenure</label><div class="seg">${[10,15,20,25,30].map(t=>`<button class="${S.ten==t?'on':''}" onclick="S.ten=${t};R()">${t} yrs</button>`).join('')}</div>
+ <div class="emi"><small>Estimated monthly EMI</small><div class="big" id="emi">${inr(emi())}</div><small id="emin">${S.ten} years at ${RATE}% (indicative, final rate set at sanction)</small></div>
+ ${S.flow=='quick'?`<div class="card"><b>Lead summary</b><div id="sb">${sumHtml()}</div></div>`:''}`,
+kyc:()=>!S.kyc&&!S.man?`<div class="card c"><div style="color:var(--acc)">${SH}</div><p class="mut" style="margin:8px 0 14px">The customer approves on their phone. We fetch name, date of birth, Aadhaar (masked) and address.</p><button class="btn" onclick="S.kyc=1;R()">Fetch from DigiLocker</button><button class="btn g" onclick="S.man=1;R()">Enter details manually</button></div>`
+ :S.kyc?`<div class="card"><div class="hd"><b>From DigiLocker</b><span class="tag">${CK} Verified</span></div>${rows([['Name',S.name||'Customer'],['Date of birth','14 Mar 1991'],['Gender','Male'],['Aadhaar','XXXX XXXX 4821'],['Permanent address','Flat 12, Shivaji Nagar, Pune 411005']])}</div>
+ <div class="card"><div class="hd"><b>Present address is the same</b><button class="sw ${S.same?'on':''}" aria-label="Same as permanent" onclick="S.same=S.same?0:1;R()"></button></div>${S.same?'':`<label>Present address</label><textarea class="in" oninput="S.addr=this.value">${S.addr}</textarea>`}</div>`
+ :`<label>Full name</label><input class="in" value="${S.name}" oninput="S.name=this.value"><label>Date of birth</label><input class="in" type="date"><label>Permanent address</label><textarea class="in"></textarea><label>Present address</label><textarea class="in" oninput="S.addr=this.value"></textarea>`,
+photo:()=>`<div class="cam ${S.photo?'got':''}">${S.photo?((S.name||'C').trim()[0].toUpperCase()):CAM}</div><div class="c">${S.photo?`<span class="tag">${CK} Location captured – ${S.br}</span>`:`<p class="mut">Ask the customer to face the camera in good light.</p>`}</div><button class="btn ${S.photo?'s':''}" onclick="S.photo=S.photo?0:1;R()">${S.photo?'Retake photo':'Capture photo'}</button>`,
+sum:()=>[['Source',0,[['Channel',S.ch+(S.pt?' – '+S.pt:'')],['Lead type',S.lt],['Branch',S.br]]],['Customer',1,[['Name',S.name],['Phone','+91 '+S.ph+' (verified)']]],['Loan',2,[['Product',prod()],['Amount',inr(S.amt)],['EMI',inr(emi())+' / month']]],['KYC',3,[['Aadhaar','XXXX XXXX 4821'],['Present address',S.same?'Same as permanent':(S.addr||'—')]]],['Photo',4,[['Live photo','Captured with location']]]].map(s=>`<div class="card"><div class="hd"><b>${s[0]}</b><button class="ed" onclick="S.i=${s[1]};R()">Edit</button></div>${rows(s[2])}</div>`).join('')
+};
+function home(){return `<div class="body" style="padding-top:40px"><p class="nx">Good morning</p><h1>Start a new lead</h1><p class="mut">Pick the flow that fits the customer in front of you.</p>
+ <button class="opt" style="margin-top:28px" onclick="S.flow='quick';R()"><b>Quick lead</b><span>3 steps, about 20 seconds. Source, customer, loan and EMI.</span></button>
+ <button class="opt" onclick="S.flow='full';R()"><b>Full lead</b><span>6 steps. Adds DigiLocker KYC, a live photo and a final review.</span></button></div>`}
+function done(){return `<div class="body c"><div class="ok">${CKB}</div><h1>Lead created</h1><p class="mut">${S.id}</p>
+ <div class="card" style="text-align:left;margin-top:28px">${rows([['Customer',S.name],['Loan',inr(S.amt)],['Lead type',S.lt],['Flow',S.flow=='quick'?'Quick lead':'Full lead']])}</div>
+ <p class="nx" style="margin-top:20px">Next up</p><p class="mut">Application login. This lead is assigned to you.</p></div><div class="foot"><button class="btn" onclick="init();R()">Start another lead</button></div>`}
+function R(){const a=$('#app');
+ if(!S.flow){a.innerHTML=home();return}
+ if(S.done){a.innerHTML=done();return}
+ const f=FL[S.flow],k=f[S.i],last=S.i==f.length-1;
+ const ob=$('.body'),st=ob?ob.scrollTop:0,pk=S.pk;S.pk=S.flow+S.i;
+ a.innerHTML=`<div class="top"><button class="ic" onclick="back()" aria-label="Back">${AR}</button><div class="bar">${f.map((_,j)=>`<i class="${j<=S.i?'on':''}"></i>`).join('')}</div><span class="mut">${S.i+1}/${f.length}</span></div>
+ <div class="body"><p class="nx">Next up</p><h1>${T[k][0]}</h1><p class="mut">${T[k][1]}</p>${V[k]()}</div>
+ <div class="foot"><button id="cta" class="btn" onclick="next()">${last?'Create lead':'Continue'}</button></div>`;
+ U();$('.body').scrollTop=(pk==S.pk?st:0)}
+function U(){const c=$('#cta');if(c)c.disabled=!ok();
+ const s=$('#snd');if(s)s.disabled=!/^\d{10}$/.test(S.ph);
+ if($('#amt')){$('#amt').textContent=inr(S.amt);$('#emi').textContent=inr(emi());$('#emin').textContent=S.ten+' years at '+RATE+'% (indicative, final rate set at sanction)'}
+ if($('#sb'))$('#sb').innerHTML=sumHtml()}
+function next(){if(!ok())return;const f=FL[S.flow];if(S.i==f.length-1){S.done=1;S.id='LD-'+(10000+Math.floor(Math.random()*89999))}else S.i++;R()}
+function back(){if(S.i>0)S.i--;else init();R()}
+R();
+</script>
+</body>
+</html>

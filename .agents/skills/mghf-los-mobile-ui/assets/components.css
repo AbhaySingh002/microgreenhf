@@ -1,0 +1,142 @@
+/* MGHF LOS mobile UI: components. Built only from tokens.css.
+   Import tokens.css first. Do not add new component styles without reading SKILL.md section 11. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--c-outside); color: var(--c-ink); font-family: var(--font); font-size: var(--fs-body);
+  display: flex; align-items: center; justify-content: center; }
+button, input, textarea, select { font-family: inherit; }
+:focus-visible { outline: 3px solid var(--c-accent); outline-offset: 2px; }
+
+/* App shell */
+.los-app { width: 100%; max-width: var(--w-app); height: min(820px, 100%); background: var(--c-bg);
+  border-radius: 36px; border: 1px solid var(--c-line); display: flex; flex-direction: column; overflow: hidden; }
+@media (max-width: 430px) { .los-app { height: 100%; max-width: none; border-radius: 0; border: 0; } }
+
+.los-bar { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-4) var(--s-5) var(--s-2); min-height: var(--h-appbar); }
+.los-ib { width: var(--h-icon-btn); height: var(--h-icon-btn); border-radius: var(--r-full); border: 1px solid var(--c-line);
+  background: var(--c-surface); color: var(--c-ink); display: grid; place-items: center; cursor: pointer; flex: none; }
+.los-prog { flex: 1; display: flex; gap: 6px; }
+.los-prog i { flex: 1; height: 5px; border-radius: var(--r-full); background: var(--c-line); }
+.los-prog i.on { background: var(--c-accent); }
+.los-count { color: var(--c-muted); font-size: var(--fs-body); }
+
+.los-main { flex: 1; overflow: auto; padding: var(--s-2) var(--s-5) var(--s-5); }
+.los-next { margin: var(--s-3) 0 2px; font-size: var(--fs-label); font-weight: var(--fw-semibold); color: var(--c-accent); }
+.los-title { margin: 0 0 var(--s-1); font-size: var(--fs-title); line-height: 1.15; letter-spacing: -0.02em; font-weight: var(--fw-bold); }
+.los-sub { margin: 0; color: var(--c-muted); font-size: var(--fs-body); }
+.los-foot { padding: var(--s-3) var(--s-5) var(--s-5); }
+
+/* Buttons */
+.los-btn { width: 100%; height: var(--h-btn); border: 0; border-radius: var(--r-full); background: var(--c-accent); color: var(--c-on-accent);
+  font-size: var(--fs-base); font-weight: var(--fw-semibold); cursor: pointer; margin-top: var(--s-2); }
+.los-btn:disabled { background: var(--c-disabled); color: var(--c-muted); cursor: not-allowed; }
+.los-btn--soft { background: var(--c-accent-soft); color: var(--c-accent); }
+.los-btn--ghost { background: transparent; color: var(--c-muted); height: 44px; font-weight: var(--fw-medium); font-size: var(--fs-body); }
+.los-btn--danger { background: var(--c-danger-bg); color: var(--c-danger-fg); }
+.los-btn.is-loading { pointer-events: none; opacity: .85; }
+
+/* Chips and segmented control */
+.los-chips { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: var(--s-4) 0; }
+.los-chip { min-height: var(--h-chip); padding: 0 var(--s-4); border-radius: var(--r-full); border: 1px solid var(--c-line);
+  background: var(--c-surface); color: var(--c-ink); font-size: var(--fs-body); font-weight: var(--fw-medium); cursor: pointer; }
+.los-chip.on { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-on-accent); }
+.los-seg { display: flex; background: var(--c-bg); border: 1px solid var(--c-line); border-radius: var(--r-full); padding: var(--s-1); }
+.los-seg button { flex: 1; height: 38px; border: 0; border-radius: var(--r-full); background: transparent; color: var(--c-muted);
+  font-size: var(--fs-body); font-weight: var(--fw-semibold); cursor: pointer; }
+.los-seg button.on { background: var(--c-surface); color: var(--c-ink); }
+
+/* Cards and rows */
+.los-card { background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--r-lg); padding: 18px; margin: 14px 0; }
+.los-card--center { text-align: center; }
+.los-head { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); }
+.los-head b { font-size: var(--fs-base); font-weight: var(--fw-semibold); }
+.los-row { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); padding: 10px 0;
+  font-size: var(--fs-body); border-bottom: 1px solid var(--c-line); }
+.los-row:last-child { border-bottom: 0; }
+.los-row span { color: var(--c-muted); }
+.los-row b { font-weight: var(--fw-semibold); text-align: right; }
+.los-edit { border: 0; background: var(--c-accent-soft); color: var(--c-accent); border-radius: var(--r-full);
+  padding: 6px var(--s-3); font-size: var(--fs-label); font-weight: var(--fw-semibold); cursor: pointer; }
+
+/* Form fields */
+.los-label { display: block; margin: 14px 0 6px; font-size: var(--fs-label); color: var(--c-muted); }
+.los-input { width: 100%; height: var(--h-input); border-radius: var(--r-md); border: 1px solid var(--c-line); background: var(--c-surface);
+  color: var(--c-ink); padding: 0 var(--s-4); font-size: var(--fs-base); font-weight: var(--fw-medium); }
+textarea.los-input { height: 84px; padding: var(--s-3) var(--s-4); resize: none; }
+.los-input:disabled, .los-input[readonly] { background: var(--c-bg); color: var(--c-muted); }
+.los-input.has-error { border-color: var(--c-danger-fg); }
+.los-hint { margin: 6px 0 0; font-size: var(--fs-label); color: var(--c-muted); }
+.los-err { margin: 6px 0 0; font-size: var(--fs-label); color: var(--c-danger-fg); }
+.los-otp { letter-spacing: .4em; text-align: center; }
+
+/* Tags */
+.los-tag { display: inline-flex; align-items: center; gap: 6px; border-radius: var(--r-full); padding: 7px var(--s-3);
+  font-size: var(--fs-label); font-weight: var(--fw-semibold); background: var(--c-accent-soft); color: var(--c-accent); }
+.los-tag--warn { background: var(--c-warn-bg); color: var(--c-warn-fg); }
+.los-tag--danger { background: var(--c-danger-bg); color: var(--c-danger-fg); }
+.los-tag--info { background: var(--c-info-bg); color: var(--c-info-fg); }
+.los-tag--neutral { background: var(--c-bg); color: var(--c-muted); border: 1px solid var(--c-line); }
+
+/* Amount and EMI */
+.los-amount { font-size: var(--fs-display); font-weight: var(--fw-bold); letter-spacing: -0.02em; margin: var(--s-1) 0; font-variant-numeric: tabular-nums; }
+.los-range { width: 100%; accent-color: var(--c-accent); }
+.los-emi { background: var(--c-accent); color: var(--c-on-accent); border-radius: var(--r-xl); padding: var(--s-5); margin: 14px 0; }
+.los-emi small { font-size: var(--fs-label); opacity: .85; }
+.los-emi .los-amount { margin: 2px 0; }
+
+/* Switch and lead temperature */
+.los-switch { width: 50px; height: 30px; border-radius: var(--r-full); border: 0; background: var(--c-disabled); position: relative; cursor: pointer; flex: none; }
+.los-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: var(--c-knob); transition: left var(--t-base); }
+.los-switch.on { background: var(--c-accent); }
+.los-switch.on::after { left: 23px; }
+.los-temp { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-2); }
+.los-temp button { border: 1px solid var(--c-line); background: var(--c-surface); color: var(--c-ink); border-radius: 20px; padding: var(--s-3) var(--s-2);
+  text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: var(--s-1); }
+.los-temp button.on { border-color: var(--c-accent); background: var(--c-accent-soft); }
+.los-temp i { width: 12px; height: 12px; border-radius: 50%; }
+.los-temp b { font-size: var(--fs-base); } .los-temp span { font-size: var(--fs-micro); color: var(--c-muted); line-height: 1.25; }
+
+/* Photo frame, success, option cards */
+.los-cam { width: 210px; height: 210px; border-radius: 50%; margin: var(--s-6) auto var(--s-3); border: 3px dashed var(--c-accent);
+  display: grid; place-items: center; color: var(--c-accent); background: var(--c-accent-soft); font-size: 56px; font-weight: var(--fw-bold); }
+.los-cam.got { border-style: solid; }
+.los-done { width: 84px; height: 84px; border-radius: 50%; background: var(--c-accent); color: var(--c-on-accent); display: grid; place-items: center; margin: 40px auto var(--s-4); }
+.los-opt { display: block; width: 100%; text-align: left; background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--r-xl);
+  padding: var(--s-5); margin: var(--s-3) 0; cursor: pointer; color: var(--c-ink); }
+.los-opt b { display: block; margin-bottom: var(--s-1); font-size: var(--fs-title-s); }
+.los-opt span { font-size: var(--fs-body); color: var(--c-muted); }
+
+/* Task row (work queue) */
+.los-task { display: flex; align-items: center; gap: var(--s-3); width: 100%; text-align: left; background: var(--c-surface); border: 1px solid var(--c-line);
+  border-radius: var(--r-lg); padding: var(--s-4); margin: var(--s-2) 0; cursor: pointer; color: var(--c-ink); min-height: var(--tap-min); }
+.los-task .grow { flex: 1; min-width: 0; }
+.los-task b { display: block; font-size: var(--fs-base); font-weight: var(--fw-semibold); }
+.los-task small { display: block; font-size: var(--fs-label); color: var(--c-muted); margin-top: 2px; }
+
+/* Stage stepper (case screen) */
+.los-steps { list-style: none; margin: var(--s-4) 0; padding: 0; }
+.los-steps li { display: flex; align-items: center; gap: var(--s-3); padding: 10px 0; color: var(--c-muted); font-size: var(--fs-body); }
+.los-steps li::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--c-disabled); flex: none; }
+.los-steps li.done { color: var(--c-ink); } .los-steps li.done::before { background: var(--c-accent); border-color: var(--c-accent); }
+.los-steps li.now { color: var(--c-ink); font-weight: var(--fw-semibold); } .los-steps li.now::before { border-color: var(--c-accent); background: var(--c-accent-soft); }
+
+/* Bottom tab bar (home screens only, max 4 tabs) */
+.los-tabs { display: flex; height: var(--h-tabbar); padding: var(--s-2) var(--s-3) var(--s-3); gap: var(--s-1); background: var(--c-bg); border-top: 1px solid var(--c-line); }
+.los-tabs button { flex: 1; border: 0; border-radius: var(--r-full); background: transparent; color: var(--c-muted); font-size: var(--fs-label);
+  font-weight: var(--fw-semibold); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.los-tabs button.on { background: var(--c-accent-soft); color: var(--c-accent); }
+
+/* Bottom sheet and toast */
+.los-scrim { position: absolute; inset: 0; background: var(--c-scrim); z-index: var(--z-sheet); }
+.los-sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 85%; overflow: auto; background: var(--c-surface);
+  border-radius: var(--r-xl) var(--r-xl) 0 0; padding: var(--s-3) var(--s-5) var(--s-6); z-index: var(--z-sheet); }
+.los-sheet::before { content: ""; display: block; width: 40px; height: 5px; border-radius: var(--r-full); background: var(--c-line); margin: 0 auto var(--s-4); }
+.los-toast { position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); background: var(--c-ink); color: var(--c-bg);
+  border-radius: var(--r-full); padding: var(--s-3) var(--s-5); font-size: var(--fs-body); font-weight: var(--fw-medium); z-index: var(--z-toast); }
+
+/* Document row and loading skeleton */
+.los-doc { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: var(--s-3) 0; border-bottom: 1px solid var(--c-line); font-size: var(--fs-body); }
+.los-doc:last-child { border-bottom: 0; }
+.los-skel { height: 16px; border-radius: var(--r-full); background: var(--c-line); margin: var(--s-3) 0; }
+.los-empty { text-align: center; padding: var(--s-8) var(--s-5); color: var(--c-muted); }
